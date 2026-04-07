@@ -156,7 +156,7 @@ custom_html = f"""
 <div id="chart-panel" style="
     display: none;
     position: fixed; bottom: 20px; right: 20px;
-    width: 520px; min-width: 300px; min-height: 200px;
+    height:400px; width: 800px; min-width: 300px; min-height: 200px;
     background: white; border-radius: 8px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.25);
     z-index: 9998; font-family: sans-serif;
@@ -175,7 +175,7 @@ custom_html = f"""
             cursor:pointer; color:#888; line-height:1; padding: 0 0 0 8px;
         ">×</button>
     </div>
-    <div id="plotly-chart" style="padding:4px; height:calc(100% - 42px);"></div>
+    <div id="plotly-chart" style="padding:4px; height:calc(100% - 42px); width:calc(100% - 12px);"></div>
 </div>
 
 <script>
@@ -186,8 +186,10 @@ const EvictionData  = {eviction_json};
 const EvictionMap = (() => {{
 
     const COLORS = {{
-        "2020": "#e15759", "2021": "#f28e2b", "2022": "#4e79a7",
-        "2023": "#76b7b2", "2024": "#59a14f", "2025": "#b07aa1"
+        "2019": "#3288BD",
+        "2020": "#C701FF", "2021": "#66C2A5", "2022": "#44F544",
+        "2023": "#FEE08B", "2024": "#FDAE61", "2025": "#F46D43",
+        "2026": "#000000" 
     }};
 
     // ── Info popup ────────────────────────────────────────────────────────────
@@ -217,7 +219,7 @@ const EvictionMap = (() => {{
                 y: rows.map(r => r.filings),
                 mode: "lines+markers",
                 name: year,
-                line: {{ color: COLORS[year] || "#aaa", width: 2 }},
+                line: {{ color: COLORS[year] || "#aaa", width: 4 }},
                 marker: {{ size: 4 }},
                 hovertemplate: "Week %{{x}}<br>Filings: %{{y}}<extra>" + year + "</extra>"
             }});
@@ -315,7 +317,7 @@ const EvictionMap = (() => {{
         const ro = new ResizeObserver(() => {{
             const panel = document.getElementById("chart-panel");
             if (panel.style.display === "none") return;
-            Plotly.relayout("plotly-chart", {{ height: panel.offsetHeight - 42 - 20 }});
+            Plotly.relayout("plotly-chart", {{ height: panel.offsetHeight - 42 - 20, width: panel.offsetWidth - 30  }});
         }});
         ro.observe(document.getElementById("chart-panel"));
     }}
